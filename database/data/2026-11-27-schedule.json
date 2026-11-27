@@ -1,0 +1,144 @@
+{
+  "days": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "people": {
+    "takacs-istvan": [
+      "PIHEN",
+      "Q AADN204",
+      "PIHEN",
+      "PIHEN",
+      "O AOGG683"
+    ],
+    "kollar-janos": [
+      "D AOJT457",
+      "D AOJT457",
+      "E AOJT458",
+      "PIHEN",
+      "PIHEN"
+    ],
+    "balla-laszlo": [
+      "V AOFP411 CSAK ÉJSZAKA",
+      "V AOFP411 + V ÉJSZAKA",
+      "V AOFP411 + V ÉJSZAKA",
+      "V AOFP411 CSAK ÉJSZAKA",
+      "V"
+    ],
+    "vegh-krisztian": [
+      "U AICD394",
+      "U AICD394",
+      "U AICD394",
+      "U AICD394",
+      "U AICD394"
+    ],
+    "szikszai-bettina": [
+      "PIHEN",
+      "PIHEN",
+      "D AOJT457",
+      "D AOJT457",
+      "D AOJT457"
+    ],
+    "bartos-laszlo": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "joszkin-kevin": [
+      "A AAIJ346",
+      "PIHEN",
+      "PIHEN",
+      "A AAIJ346",
+      "A AAIJ346"
+    ],
+    "szalai-zsolt": [
+      "V",
+      "PIHEN",
+      "PIHEN",
+      "V",
+      "V AOFP411 CSAK ÉJSZAKA"
+    ],
+    "fekete-gergely": [
+      "B AABZ272",
+      "A AAIJ346",
+      "A AAIJ346",
+      "PIHEN",
+      "PIHEN"
+    ],
+    "mag-richard": [
+      "S AOBL104",
+      "S AOBL104",
+      "S AOBL104",
+      "S AOBL104",
+      "S AOBL104"
+    ],
+    "horvath-angela": [
+      "PIHEN",
+      "B AABZ272",
+      "B AABZ272",
+      "B AABZ272",
+      "B AABZ272"
+    ],
+    "utto-norbert": [
+      "Q AADN204",
+      "PIHEN",
+      "Q AADN204",
+      "Q AADN204",
+      "Q AADN204"
+    ],
+    "kemecsei-balazs": [
+      "O AOGG683",
+      "O AOGG683",
+      "O AOGG683",
+      "O AOGG683",
+      "PIHEN"
+    ],
+    "hegyes-laszlo": [
+      "E AOJT458",
+      "E AOJT458",
+      "PIHEN",
+      "E AOJT458",
+      "E AOJT458"
+    ],
+    "kiss-daniel": [
+      "F + É",
+      "F + É",
+      "F CSAK ÉJSZAKA",
+      "F + É",
+      "F + É"
+    ],
+    "hanuszka-daniel": [
+      "PIHEN",
+      "PIHEN",
+      "C",
+      "C + TÉ",
+      "C + TÉ"
+    ],
+    "pokorny-patrik": [
+      "T",
+      "T",
+      "F",
+      "T",
+      "T"
+    ],
+    "miklos-daniel": [
+      "",
+      "",
+      "T",
+      "T",
+      "T"
+    ],
+    "csolle-daniel": [
+      "T ÉJSZAKA",
+      "T ÉJSZAKA",
+      "T ÉJSZAKA",
+      "PIHEN",
+      "PIHEN"
+    ]
+  }
+}

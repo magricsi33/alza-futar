@@ -1408,7 +1408,12 @@
     "2026-11-26",
     "2026-11-27",
     "2026-11-28",
-    "2026-11-29"
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
   ],
   "people": [
     {
@@ -1433,7 +1438,12 @@
         "PIHEN",
         "O AOGG683",
         "O AOGG683",
-        "A AAIJ346"
+        "A AAIJ346",
+        "PIHEN",
+        "Q AADN204",
+        "PIHEN",
+        "PIHEN",
+        "O AOGG683"
       ]
     },
     {
@@ -1458,7 +1468,12 @@
         "O AOGG683",
         "PIHEN",
         "PIHEN",
-        "O AOGG683"
+        "O AOGG683",
+        "D AOJT457",
+        "D AOJT457",
+        "E AOJT458",
+        "PIHEN",
+        "PIHEN"
       ]
     },
     {
@@ -1483,7 +1498,12 @@
         "V AOFP411 + V ÉJSZAKA",
         "V AOFP411 + V ÉJSZAKA",
         "V AOFP411",
-        "PIHEN"
+        "PIHEN",
+        "V AOFP411 CSAK ÉJSZAKA",
+        "V AOFP411 + V ÉJSZAKA",
+        "V AOFP411 + V ÉJSZAKA",
+        "V AOFP411 CSAK ÉJSZAKA",
+        "V"
       ]
     },
     {
@@ -1504,6 +1524,11 @@
         "U AICD597",
         "U AICD394",
         "PIHEN",
+        "U AICD394",
+        "U AICD394",
+        "U AICD394",
+        "U AICD394",
+        "U AICD394",
         "U AICD394",
         "U AICD394",
         "U AICD394",
@@ -1533,6 +1558,11 @@
         "D AOJT457",
         "D AOJT457",
         "D AOJT457",
+        "D AOJT457",
+        "PIHEN",
+        "PIHEN",
+        "D AOJT457",
+        "D AOJT457",
         "D AOJT457"
       ]
     },
@@ -1558,7 +1588,12 @@
         "",
         "",
         "PIHEN",
-        "PIHEN"
+        "PIHEN",
+        "",
+        "",
+        "",
+        "",
+        ""
       ]
     },
     {
@@ -1583,7 +1618,12 @@
         "PIHEN",
         "A AAIJ346",
         "A AAIJ346",
-        "oktatás"
+        "oktatás",
+        "A AAIJ346",
+        "PIHEN",
+        "PIHEN",
+        "A AAIJ346",
+        "A AAIJ346"
       ]
     },
     {
@@ -1608,7 +1648,12 @@
         "A AAIJ346",
         "Q AADV156",
         "V AOFP411 CSAK ÉJSZAKA",
-        "V AOFP411 + V ÉJSZAKA"
+        "V AOFP411 + V ÉJSZAKA",
+        "V",
+        "PIHEN",
+        "PIHEN",
+        "V",
+        "V AOFP411 CSAK ÉJSZAKA"
       ]
     },
     {
@@ -1633,7 +1678,12 @@
         "PIHEN",
         "PIHEN",
         "B AABZ272",
-        "B AABZ272"
+        "B AABZ272",
+        "B AABZ272",
+        "A AAIJ346",
+        "A AAIJ346",
+        "PIHEN",
+        "PIHEN"
       ]
     },
     {
@@ -1645,6 +1695,11 @@
         "PIHEN",
         "PIHEN",
         "PIHEN",
+        "",
+        "",
+        "",
+        "",
+        "",
         "",
         "",
         "",
@@ -1683,6 +1738,11 @@
         "PIHEN",
         "PIHEN",
         "S AOBL104",
+        "S AOBL104",
+        "S AOBL104",
+        "S AOBL104",
+        "S AOBL104",
+        "S AOBL104",
         "S AOBL104"
       ]
     },
@@ -1708,7 +1768,12 @@
         "B AABZ272",
         "B AABZ272",
         "E AOJT458",
-        "E AOJT458"
+        "E AOJT458",
+        "PIHEN",
+        "B AABZ272",
+        "B AABZ272",
+        "B AABZ272",
+        "B AABZ272"
       ]
     },
     {
@@ -1733,7 +1798,12 @@
         "Q AADV156",
         "PIHEN",
         "Q AADV156",
-        "Q AADV156"
+        "Q AADV156",
+        "Q AADN204",
+        "PIHEN",
+        "Q AADN204",
+        "Q AADN204",
+        "Q AADN204"
       ]
     },
     {
@@ -1758,6 +1828,11 @@
         "E AOJT458",
         "E AOJT458",
         "PIHEN",
+        "PIHEN",
+        "O AOGG683",
+        "O AOGG683",
+        "O AOGG683",
+        "O AOGG683",
         "PIHEN"
       ]
     },
@@ -1782,6 +1857,11 @@
         "F É",
         "F + É",
         "F + É",
+        "F + É",
+        "F + É",
+        "F + É",
+        "F + É",
+        "F CSAK ÉJSZAKA",
         "F + É",
         "F + É"
       ]
@@ -1808,7 +1888,12 @@
         "",
         "",
         "",
-        ""
+        "",
+        "PIHEN",
+        "PIHEN",
+        "C",
+        "C + TÉ",
+        "C + TÉ"
       ]
     },
     {
@@ -1833,7 +1918,12 @@
         "",
         "",
         "",
-        ""
+        "",
+        "T",
+        "T",
+        "F",
+        "T",
+        "T"
       ]
     },
     {
@@ -1858,7 +1948,12 @@
         "",
         "",
         "",
-        ""
+        "",
+        "T ÉJSZAKA",
+        "T ÉJSZAKA",
+        "T ÉJSZAKA",
+        "PIHEN",
+        "PIHEN"
       ]
     },
     {
@@ -1883,7 +1978,12 @@
         "",
         "",
         "",
-        ""
+        "",
+        "",
+        "",
+        "T",
+        "T",
+        "T"
       ]
     },
     {
@@ -1908,7 +2008,12 @@
         "S AOBL104",
         "S AOBL104",
         "PIHEN",
-        "PIHEN"
+        "PIHEN",
+        "E AOJT458",
+        "E AOJT458",
+        "PIHEN",
+        "E AOJT458",
+        "E AOJT458"
       ]
     }
   ],

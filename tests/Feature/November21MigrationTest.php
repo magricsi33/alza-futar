@@ -17,7 +17,7 @@ class November21MigrationTest extends TestCase
         $expected = app(DispatchData::class)->get();
         require_once database_path('migrations/2026_11_19_000000_update_routes_and_november_schedule.php');
         (new \UpdateRoutesAndNovemberSchedule)->up();
-        Shift::where('date', '>=', '2026-11-23')->delete();
+        Shift::whereBetween('date', ['2026-11-23', '2026-11-29'])->delete();
         Vehicle::where('plate', 'AOFP411')->delete();
         $history = Shift::where('date', '<', '2026-11-21')->orderBy('id')->get()->toArray();
         $routes = DeliveryRoute::orderBy('id')->get()->toArray();
