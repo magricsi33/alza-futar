@@ -1,0 +1,224 @@
+{
+  "days": [
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+  ],
+  "people": {
+    "takacs-istvan": [
+      "O AOGG683",
+      "S AOBL104",
+      "A AAIJ346",
+      "MENTESÍTŐ",
+      "MENTESÍTŐ",
+      "MENTESÍTŐ",
+      "PIHEN",
+      "PIHEN",
+      "O AOGG683"
+    ],
+    "kollar-janos": [
+      "PIHEN",
+      "O AOGG683",
+      "MENTESÍTŐ",
+      "O AOGG683",
+      "O AOGG683",
+      "O AOGG683",
+      "O AOGG683",
+      "PIHEN",
+      "PIHEN"
+    ],
+    "balla-laszlo": [
+      "V AOFP411 + V ÉJSZAKA",
+      "V AOFP411 + V ÉJSZAKA",
+      "V AOFP411 + V ÉJSZAKA",
+      "V AOFP411 + V ÉJSZAKA",
+      "V AOFP411 CSAK ÉJSZAKA",
+      "V AOFP411 + V ÉJSZAKA",
+      "V AOFP411 + V ÉJSZAKA",
+      "V AOFP411 + V ÉJSZAKA",
+      "V"
+    ],
+    "vegh-krisztian": [
+      "U AICD394",
+      "U AICD394",
+      "U AICD394 + U ÉJSZAKA",
+      "U AICD394",
+      "U AICD394",
+      "U AICD394 + U ÉJSZAKA",
+      "U AICD394",
+      "U AICD394",
+      "U AICD394"
+    ],
+    "szikszai-bettina": [
+      "beteg",
+      "beteg",
+      "D AOJT457",
+      "D AOJT457",
+      "D AOJT457",
+      "D AOJT457",
+      "D AOJT457",
+      "PIHEN",
+      "PIHEN"
+    ],
+    "bartos-laszlo": [
+      "A AAIJ346",
+      "A AAIJ346",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "A AAIJ346",
+      "A AAIJ346"
+    ],
+    "joszkin-kevin": [
+      "E AOJT458",
+      "E AOJT458 + E ÉJSZAKA",
+      "PIHEN",
+      "A AAIJ346 + E ÉJSZAKA",
+      "PIHEN",
+      "A AAIJ346",
+      "A AAIJ346",
+      "E AOJT458 + E ÉJSZAKA",
+      "oktatás"
+    ],
+    "szalai-zsolt": [
+      "D AOJT457 + U ÉJSZAKA AOJT457",
+      "D AOJT457 + U ÉJSZAKA AOJT457",
+      "PIHEN",
+      "U AICD394 ÉJSZAKA",
+      "V AOFP411 + U ÉJSZAKA AICD394",
+      "Q AADN204",
+      "MENTESÍTŐ AICD394 + U ÉJSZAKA",
+      "O AOGG683",
+      "V AOFP411 CSAK ÉJSZAKA"
+    ],
+    "fekete-gergely": [
+      "B AABZ272",
+      "B AABZ272",
+      "PIHEN",
+      "B AABZ272",
+      "A AAIJ346",
+      "PIHEN",
+      "PIHEN",
+      "B AABZ272",
+      "B AABZ272"
+    ],
+    "mag-richard": [
+      "S AOBL104",
+      "PIHEN",
+      "S AOBL104",
+      "S AOBL104",
+      "PIHEN",
+      "PIHEN",
+      "PIHEN",
+      "S AOBL104",
+      "S AOBL104"
+    ],
+    "horvath-angela": [
+      "PIHEN",
+      "PIHEN",
+      "B AABZ272",
+      "PIHEN",
+      "B AABZ272",
+      "B AABZ272",
+      "B AABZ272",
+      "MENTESÍTŐ",
+      "MENTESÍTŐ"
+    ],
+    "utto-norbert": [
+      "Q AADN204",
+      "Q AADN204",
+      "Q AADN204",
+      "Q AADN204",
+      "Q AADN204 + E ÉJSZAKA",
+      "PIHEN",
+      "Q AADN204 + E ÉJSZAKA",
+      "Q AADN204",
+      "Q AADN204"
+    ],
+    "kemecsei-balazs": [
+      "PIHEN",
+      "PIHEN",
+      "O AOGG683",
+      "E AOJT458",
+      "E AOJT458",
+      "E AOJT458",
+      "E AOJT458",
+      "PIHEN",
+      "PIHEN"
+    ],
+    "hegyes-laszlo": [
+      "PIHEN",
+      "PIHEN",
+      "E AOJT458 + E ÉJSZAKA",
+      "PIHEN",
+      "S AOBL104",
+      "S AOBL104 + E ÉJSZAKA",
+      "S AOBL104",
+      "PIHEN",
+      "E AOJT458 + E ÉJSZAKA"
+    ],
+    "kiss-daniel": [
+      "F + É",
+      "F + É",
+      "F + É",
+      "F + É",
+      "F CSAK ÉJSZAKA",
+      "F + É",
+      "F + É",
+      "F + É",
+      "F + É"
+    ],
+    "hanuszka-daniel": [
+      "C + É",
+      "C + É",
+      "PIHEN",
+      "PIHEN",
+      "C",
+      "C + É",
+      "C + É",
+      "C + É",
+      "C + É"
+    ],
+    "pokorny-patrik": [
+      "T + É",
+      "T + É",
+      "T ÉS C + T ÉJSZAKA",
+      "T ÉS C + T ÉJSZAKA",
+      "F",
+      "T + É",
+      "T + É",
+      "T + É",
+      "T + É"
+    ],
+    "miklos-daniel": [
+      "",
+      "",
+      "",
+      "",
+      "T + É",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "csolle-daniel": [
+      "PIHEN",
+      "PIHEN",
+      "C éjszaka",
+      "C éjszaka",
+      "C éjszaka",
+      "PIHEN",
+      "PIHEN",
+      "PIHEN",
+      "PIHEN"
+    ]
+  }
+}
