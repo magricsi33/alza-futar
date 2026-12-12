@@ -325,7 +325,7 @@ main { padding-top: calc(100px + env(safe-area-inset-top)); padding-bottom: calc
 .stop-note { display: block; font-size: 12px; line-height: 1.5; color: #52624b; margin-top: 5px; white-space: pre-wrap; overflow-wrap: anywhere; }
 #notes-status { font-size: 12px; color: #856327; }
 #notes-status:empty { display: none; }
-#route-search, #fuel-date { display: block; width: 100%; padding: 12px; margin: 10px 0 18px; min-height: 46px; border: 1px solid #b9c7b0; border-radius: 10px; font-size: 16px; background: white; color: #203b33; }
+#route-search, #fuel-date, #fuel-doses { display: block; width: 100%; padding: 12px; margin: 10px 0 18px; min-height: 46px; border: 1px solid #b9c7b0; border-radius: 10px; font-size: 16px; background: white; color: #203b33; }
 #search-results { display: grid; gap: 12px; }
 #search-date, #last-fuel { font-size: 14px; color: #52624b; }
 #fuel-view .fuel-panel { margin-top: 0; }

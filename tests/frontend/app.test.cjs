@@ -355,20 +355,31 @@ test('route search uses the requested day and distinguishes missing schedules', 
 test('fuel dates are shared by the API, route-specific and reject future dates', async () => {
     const {elements:e, context, store} = boot(null);
     const dates = {}; let fail = false;
+    let savedDoses;
     context.fetch = async (url, options = {}) => {
         if (fail) throw Error('offline');
         if (url.includes('/session')) return {ok:true,json:async()=>({token:'csrf'})};
         const route = url.split('/').pop();
-        if (options.method === 'POST') dates[route] = JSON.parse(options.body).date;
-        return {ok:true,json:async()=>({date:dates[route] || null})};
+        if (options.method === 'POST') {
+            const {date, doses} = JSON.parse(options.body);
+            dates[route] = date;
+            savedDoses = doses;
+        }
+        return {ok:true,json:async()=>({date:dates[route] || null, ...(dates[route] ? {doses:5, liters:55, workdays:10, next_date:'2026-01-15'} : {})})};
     };
     e['last-fuel-button'].events.click();
+    e['fuel-doses'].value = '5';
+    e['fuel-doses'].events.input();
+    assert.match(e['fuel-dose-summary'].textContent, /55 liter · 10 útvonalnap/);
     e['fuel-date'].value = '2026-01-02';
     await e['fuel-form'].events.submit({preventDefault() {}});
     assert.equal(dates.S, '2026-01-02');
     assert.equal(store.extra['alzafutar-last-fuel-S'], undefined);
-    assert.equal(e['last-fuel'].textContent, 'Legutóbbi tankolás: 2026. 01. 02.');
+    assert.equal(savedDoses, 5);
+    assert.equal(e['last-fuel'].textContent, 'Legutóbbi tankolás: 2026. 01. 02. · 55 liter (5 adag)');
+    assert.match(e['next-fuel'].textContent, /2026\. 01\. 15\..*teljesítése után/);
     await e.tour.events.change({target:{value:'V'}});
+    assert.equal(e['next-fuel'].hidden, true);
     e['last-fuel-button'].events.click(); e['fuel-date'].value = '2999-01-01';
     await e['fuel-form'].events.submit({preventDefault() {}});
     assert.match(e['fuel-status'].textContent, /nem jövőbeli/);

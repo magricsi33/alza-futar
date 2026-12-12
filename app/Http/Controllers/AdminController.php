@@ -156,7 +156,11 @@ class AdminController extends Controller
                 $data['sort_order'] = DeliveryAddress::where('delivery_route_id', $data['delivery_route_id'] ?? null)->max('sort_order') + 1;
             }
             if ($type === 'employees' && !$record->exists) $record->slug = 'employee-'.Str::uuid();
-            $record->fill($data)->save();
+            $record->fill($data);
+            if ($type === 'routes' && $record->isDirty('last_refueled_at')) {
+                $record->fill(['last_refueled_doses' => null, 'last_refueled_workdays' => null, 'last_refueled_liters' => null]);
+            }
+            $record->save();
             if ($type === 'routes') {
                 $ids = $relations['address_ids'] ?? [];
                 $addresses = DeliveryAddress::whereIn('id', $ids)->lockForUpdate()->get();

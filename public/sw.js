@@ -1,4 +1,4 @@
-const CACHE = 'uton-v35';
+const CACHE = 'uton-v36';
 const ASSETS = [
     '/',
     '/css/app.css',

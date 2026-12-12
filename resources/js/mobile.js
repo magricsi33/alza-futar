@@ -66,14 +66,17 @@ export function initMobile({ tours, ramps, currentRoute }) {
     window.addEventListener('focus', search);
 
     let fuelGeneration = 0;
+    const formatLiters = new Intl.NumberFormat('hu-HU', { maximumFractionDigits: 2 });
+    const doseLiters = route => Number(window.dispatchData?.fuel?.[route]?.liters);
     async function fuelJson(response) {
         const data = await response.json();
-        if (!response.ok) throw Error(response.status === 422 ? 'Ellenőrizd a dátumot és a gépjárművet.' : 'A szerver nem érhető el. Próbáld újra.');
+        if (!response.ok) throw Error(response.status === 422 ? 'Ellenőrizd a dátumot, az adagok számát és a gépjárművet.' : 'A szerver nem érhető el. Próbáld újra.');
         return data;
     }
     async function refreshFuel() {
         const token = ++fuelGeneration;
         const route = currentRoute();
+        el('next-fuel').hidden = true;
         const valid = tours.some(tour => tour.id === route) || (route === 'exempt' && !!window.dispatchData?.fuel?.exempt);
         el('last-fuel-button').disabled = !valid;
         if (!valid) { el('last-fuel').textContent = 'A tankolás egy konkrét útvonalhoz rögzíthető.'; return; }
@@ -82,11 +85,29 @@ export function initMobile({ tours, ramps, currentRoute }) {
             const data = await fuelJson(await fetch('/dispatch/fuel/' + encodeURIComponent(route), { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } }));
             if (token !== fuelGeneration) return;
             el('last-fuel').textContent = data.date ? 'Legutóbbi tankolás: ' + displayDate(data.date) : 'Még nincs rögzített tankolás.';
+            if (data.doses && data.liters !== null) {
+                el('last-fuel').textContent += ' · ' + formatLiters.format(data.liters) + ' liter (' + data.doses + ' adag)';
+            }
+            if (data.workdays) {
+                el('next-fuel').textContent = data.next_date
+                    ? 'Következő tankolás: ' + displayDate(data.next_date) + ' az útvonal teljesítése után.'
+                    : 'A következő tankolás dátumához még nincs elegendő kiadott beosztás (' + data.workdays + ' útvonalnap).';
+                el('next-fuel').hidden = false;
+            }
         } catch { if (token === fuelGeneration) el('last-fuel').textContent = 'A közös tankolási adatok nem érhetők el. Ellenőrizd az internetkapcsolatot.'; }
     }
     const vehicles = window.dispatchData?.vehicles || [];
     for (const vehicle of vehicles) el('fuel-vehicle').add(new Option(vehicle.plate, vehicle.id));
     let fuelRoute;
+    function updateFuelDose() {
+        const doses = Number(el('fuel-doses').value);
+        const liters = doseLiters(fuelRoute);
+        const interval = window.dispatchData?.intervals?.[fuelRoute] || 1;
+        el('fuel-dose-summary').textContent = Number.isInteger(doses) && doses >= 1 && doses <= 365 && liters > 0
+            ? doses + ' × ' + formatLiters.format(liters) + ' liter = ' + formatLiters.format(doses * liters) + ' liter · ' + doses * interval + ' útvonalnap'
+            : '';
+    }
+    el('fuel-doses').addEventListener('input', updateFuelDose);
     el('last-fuel-button').addEventListener('click', () => {
         fuelRoute = currentRoute();
         const tour = tours.find(tour => tour.id === fuelRoute);
@@ -97,6 +118,9 @@ export function initMobile({ tours, ramps, currentRoute }) {
         const vehicle = plates.length === 1 ? vehicles.find(vehicle => vehicle.plate === plates[0]) : null;
         el('fuel-vehicle').value = vehicle ? String(vehicle.id) : '';
         el('fuel-date').value = todayDate(); el('fuel-date').max = todayDate();
+        el('fuel-doses').value = '1';
+        el('fuel-dose-fields').hidden = !(doseLiters(fuelRoute) > 0);
+        updateFuelDose();
         el('fuel-status').textContent = ''; el('fuel-dialog').showModal();
     });
     let fuelBusy = false;
@@ -106,18 +130,24 @@ export function initMobile({ tours, ramps, currentRoute }) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date || date > todayDate()) {
             el('fuel-status').textContent = 'Érvényes, nem jövőbeli dátumot adj meg.'; return;
         }
+        const doses = Number(el('fuel-doses').value);
+        const hasAllowance = doseLiters(fuelRoute) > 0;
+        if (hasAllowance && (!Number.isInteger(doses) || doses < 1 || doses > 365)) {
+            el('fuel-status').textContent = 'Az adagok száma 1 és 365 közötti egész szám legyen.'; return;
+        }
         fuelBusy = true;
-        ['fuel-today', 'fuel-submit', 'fuel-close', 'fuel-date', 'fuel-vehicle'].forEach(id => { el(id).disabled = true; });
+        const controls = ['fuel-today', 'fuel-submit', 'fuel-close', 'fuel-date', 'fuel-doses', 'fuel-vehicle'];
+        controls.forEach(id => { el(id).disabled = true; });
         el('fuel-status').textContent = 'Mentés…';
         try {
             const session = await fuelJson(await fetch('/address-info/session', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } }));
             await fuelJson(await fetch('/dispatch/fuel/' + encodeURIComponent(fuelRoute), {
                 method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': session.token },
-                body: JSON.stringify({ date, vehicle_id: el('fuel-vehicle').value || null }),
+                body: JSON.stringify({ date, vehicle_id: el('fuel-vehicle').value || null, ...(hasAllowance ? { doses } : {}) }),
             }));
             await refreshFuel(); el('fuel-dialog').close();
         } catch (error) { el('fuel-status').textContent = 'Nem sikerült menteni. ' + error.message; }
-        finally { fuelBusy = false; ['fuel-today', 'fuel-submit', 'fuel-close', 'fuel-date', 'fuel-vehicle'].forEach(id => { el(id).disabled = false; }); }
+        finally { fuelBusy = false; controls.forEach(id => { el(id).disabled = false; }); }
     }
     el('fuel-today').addEventListener('click', () => saveFuel(todayDate()));
     el('fuel-form').addEventListener('submit', event => { event.preventDefault(); return saveFuel(el('fuel-date').value); });

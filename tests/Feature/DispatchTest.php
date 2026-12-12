@@ -107,6 +107,33 @@ class DispatchTest extends TestCase
         $this->assertSame(0, Employee::count());
     }
 
+    public function test_fuel_due_date_counts_distinct_route_workdays_after_refueling()
+    {
+        $this->travelTo(\Carbon\Carbon::parse('2026-11-16 18:00:00', 'Europe/Budapest'));
+        $route = DeliveryRoute::create(['code' => 'S', 'name' => 'Budapest S', 'fuel_liters' => 11, 'fuel_interval' => 1]);
+        $driver = Employee::create(['slug' => 'driver', 'name' => 'Futár']);
+        $otherDriver = Employee::create(['slug' => 'other-driver', 'name' => 'Másik futár']);
+        foreach (['16', '17', '18', '19', '20'] as $day) {
+            Shift::create(['employee_id' => $driver->id, 'delivery_route_id' => $route->id, 'date' => '2026-11-'.$day]);
+        }
+        Shift::create(['employee_id' => $otherDriver->id, 'delivery_route_id' => $route->id, 'date' => '2026-11-17']);
+        $this->postJson('/dispatch/fuel/S', ['date' => '2026-11-16', 'doses' => 5])
+            ->assertOk()->assertJsonPath('liters', 55)->assertJsonPath('workdays', 5)->assertJsonPath('next_date', null);
+
+        $saturday = Shift::create(['employee_id' => $driver->id, 'delivery_route_id' => $route->id, 'date' => '2026-11-21']);
+        $this->getJson('/dispatch/fuel/S')->assertJsonPath('next_date', '2026-11-21');
+        $saturday->update(['status' => 'rest']);
+        Shift::create(['employee_id' => $driver->id, 'delivery_route_id' => $route->id, 'date' => '2026-11-23']);
+        $this->getJson('/dispatch/fuel/S')->assertJsonPath('next_date', '2026-11-23');
+
+        $this->postJson('/dispatch/fuel/S', ['date' => '2026-11-15', 'doses' => 2])
+            ->assertOk()->assertJsonPath('doses', 5);
+        $this->postJson('/dispatch/fuel/S', ['date' => '2026-11-16', 'doses' => 0])->assertStatus(422);
+        $route->update(['fuel_interval' => 2]);
+        $this->postJson('/dispatch/fuel/S', ['date' => '2026-11-16', 'doses' => 2])
+            ->assertOk()->assertJsonPath('doses', 2)->assertJsonPath('workdays', 4)->assertJsonPath('next_date', '2026-11-20');
+    }
+
     public function test_shared_fuel_is_read_by_another_session_and_updates_selected_vehicle_only()
     {
         $this->travelTo(\Carbon\Carbon::parse('2026-11-17 12:00:00', 'Europe/Budapest'));

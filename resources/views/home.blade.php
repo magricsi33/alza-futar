@@ -135,6 +135,7 @@
             </p>
             <p id="last-fuel">
             </p>
+            <p id="next-fuel" role="status" hidden></p>
             <button id="last-fuel-button" type="button" class="ramp-button" aria-haspopup="dialog">Legutóbbi tankolás</button>
         </section>
     </section>
@@ -171,12 +172,17 @@
     </div>
     <p id="fuel-dialog-route">
     </p>
-    <button id="fuel-today" type="button" class="ramp-button">A mai napon</button>
     <form id="fuel-form">
         <label for="fuel-vehicle">Gépjármű</label>
         <select id="fuel-vehicle"><option value="">Nem ismert / csak az útvonalhoz rögzítés</option></select>
+        <div id="fuel-dose-fields" hidden>
+            <label for="fuel-doses">Tankolt adagok száma</label>
+            <input id="fuel-doses" type="number" min="1" max="365" step="1" value="1" required aria-describedby="fuel-dose-summary">
+            <p id="fuel-dose-summary" aria-live="polite"></p>
+        </div>
         <label for="fuel-date">Tankolás dátuma</label>
         <input id="fuel-date" type="date" required>
+        <button id="fuel-today" type="button" class="ramp-button">A mai napon</button>
         <button id="fuel-submit" type="submit" class="ramp-button">Rögzítés</button>
     </form>
     <p id="fuel-status" role="status">
