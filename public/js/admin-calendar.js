@@ -23,6 +23,7 @@
             const th = element('th'); th.scope = 'col';
             if (date === today) th.className = 'calendar-today';
             th.append(element('span', dayName(date)), element('strong', dateLabel(date)));
+            if (data.scheduleNotes?.[date]) th.append(element('small', 'Helyettesítés: ' + data.scheduleNotes[date]));
             headings.append(th);
         }
         head.append(headings);

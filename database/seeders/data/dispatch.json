@@ -1422,7 +1422,14 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
   ],
   "people": [
     {
@@ -1461,7 +1468,14 @@
         "MENTESÍTŐ",
         "PIHEN",
         "PIHEN",
-        "O AOGG683"
+        "O AOGG683",
+        "Q AEEM153",
+        "MENTESÍTŐ AOJT457",
+        "Q AEEM153",
+        "PIHEN",
+        "PIHEN",
+        "O AOGG683",
+        "V AOFP411"
       ]
     },
     {
@@ -1500,7 +1514,14 @@
         "O AOGG683",
         "O AOGG683",
         "PIHEN",
-        "PIHEN"
+        "PIHEN",
+        "O AOGG683",
+        "O AOGG683",
+        "O AOGG683",
+        "PIHEN",
+        "PIHEN",
+        "MENTESÍTŐ AOJT457",
+        "O AOGG683"
       ]
     },
     {
@@ -1539,7 +1560,14 @@
         "V AOFP411 + V ÉJSZAKA",
         "V AOFP411 + V ÉJSZAKA",
         "V AOFP411 + V ÉJSZAKA",
-        "V"
+        "V AOFP411",
+        "PIHEN",
+        "V AOFP411 + V ÉJSZAKA",
+        "V AOFP411 + V ÉJSZAKA",
+        "V AOFP411 + V ÉJSZAKA",
+        "V AOFP411 + V ÉJSZAKA",
+        "V AOFP411 + V ÉJSZAKA",
+        "PIHEN"
       ]
     },
     {
@@ -1575,6 +1603,13 @@
         "U AICD394 + U ÉJSZAKA",
         "U AICD394",
         "U AICD394",
+        "U AICD394 + U ÉJSZAKA",
+        "U AICD394",
+        "U AICD394",
+        "U AICD394",
+        "U AICD394 + U ÉJSZAKA",
+        "U AICD394",
+        "U AICD394 + U ÉJSZAKA",
         "U AICD394 + U ÉJSZAKA",
         "U AICD394",
         "U AICD394",
@@ -1615,7 +1650,14 @@
         "D AOJT457",
         "D AOJT457",
         "D AOJT457",
-        "D AOJT457",
+        "D AADN204",
+        "PIHEN",
+        "PIHEN",
+        "D AADN204",
+        "D AADN204",
+        "D AADN204",
+        "D AADN204",
+        "D AADN204",
         "PIHEN",
         "PIHEN"
       ]
@@ -1643,6 +1685,13 @@
         "",
         "PIHEN",
         "PIHEN",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "A AAIJ346",
+        "A AAIJ346",
         "",
         "",
         "",
@@ -1695,7 +1744,14 @@
         "A AAIJ346",
         "A AAIJ346",
         "E AOJT458 + E ÉJSZAKA",
-        "oktatás"
+        "oktatás",
+        "A AAIJ346",
+        "PIHEN",
+        "MENTESÍTŐ AOJT457 + E ÉJSZAKA",
+        "MENTESÍTŐ AOJT457 + E ÉJSZAKA",
+        "PIHEN",
+        "E AOJT458",
+        "E AOJT458 + E ÉJSZAKA"
       ]
     },
     {
@@ -1732,9 +1788,16 @@
         "U AICD394 ÉJSZAKA",
         "V AOFP411 + U ÉJSZAKA AICD394",
         "Q AADN204",
-        "MENTESÍTŐ AICD394 + U ÉJSZAKA",
+        "MENTESÍTŐ AOJT457 + U ÉJSZAKA AICD394",
         "O AOGG683",
-        "V AOFP411 CSAK ÉJSZAKA"
+        "U AICD394 ÉJSZAKA",
+        "V AOFP411 + V ÉJSZAKA",
+        "A AAIJ346 + U ÉJSZAKA",
+        "A AAIJ346",
+        "O AOGG683",
+        "A AAIJ346 + U ÉJSZAKA",
+        "PIHEN",
+        "PIHEN"
       ]
     },
     {
@@ -1773,6 +1836,13 @@
         "PIHEN",
         "PIHEN",
         "B AABZ272",
+        "B AABZ272",
+        "B AABZ272",
+        "PIHEN",
+        "B AABZ272",
+        "A AAIJ346",
+        "PIHEN",
+        "B AABZ272",
         "B AABZ272"
       ]
     },
@@ -1785,6 +1855,13 @@
         "PIHEN",
         "PIHEN",
         "PIHEN",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
         "",
         "",
         "",
@@ -1851,6 +1928,13 @@
         "PIHEN",
         "PIHEN",
         "S AOBL104",
+        "S AOBL104",
+        "S AOBL104",
+        "S AOBL104",
+        "S AOBL104",
+        "PIHEN",
+        "S AOBL104",
+        "PIHEN",
         "S AOBL104"
       ]
     },
@@ -1889,8 +1973,15 @@
         "B AABZ272",
         "B AABZ272",
         "B AABZ272",
-        "MENTESÍTŐ",
-        "MENTESÍTŐ"
+        "D AADN204",
+        "D AADN204",
+        "PIHEN",
+        "B AABZ272",
+        "PIHEN",
+        "B AABZ272",
+        "B AABZ272",
+        "D AADN204",
+        "D AADN204"
       ]
     },
     {
@@ -1927,9 +2018,16 @@
         "Q AADN204",
         "Q AADN204 + E ÉJSZAKA",
         "PIHEN",
-        "Q AADN204 + E ÉJSZAKA",
-        "Q AADN204",
-        "Q AADN204"
+        "Q AEEM153",
+        "Q AEEM153",
+        "Q AEEM153 + E ÉJSZAKA",
+        "PIHEN",
+        "Q AEEM153 + E ÉJSZAKA",
+        "PIHEN",
+        "Q AEEM153",
+        "Q AEEM153 + E ÉJSZAKA",
+        "Q AEEM153 + E ÉJSZAKA",
+        "Q AEEM153"
       ]
     },
     {
@@ -1968,6 +2066,13 @@
         "E AOJT458",
         "E AOJT458",
         "PIHEN",
+        "PIHEN",
+        "E AOJT458",
+        "E AOJT458",
+        "E AOJT458",
+        "E AOJT458",
+        "O AOGG683",
+        "PIHEN",
         "PIHEN"
       ]
     },
@@ -1990,6 +2095,13 @@
         "F + É",
         "F + É",
         "F É",
+        "F + É",
+        "F + É",
+        "F + É",
+        "F + É",
+        "F + É",
+        "F + É",
+        "F CSAK ÉJSZAKA",
         "F + É",
         "F + É",
         "F + É",
@@ -2046,6 +2158,13 @@
         "C + É",
         "C + É",
         "C + É",
+        "C + É",
+        "PIHEN",
+        "PIHEN",
+        "C",
+        "C + É",
+        "C + É",
+        "C + É",
         "C + É"
       ]
     },
@@ -2077,6 +2196,13 @@
         "F",
         "T",
         "T",
+        "T + É",
+        "T + É",
+        "T ÉS C + T ÉJSZAKA",
+        "T ÉS C + T ÉJSZAKA",
+        "F",
+        "T + É",
+        "T + É",
         "T + É",
         "T + É",
         "T ÉS C + T ÉJSZAKA",
@@ -2124,7 +2250,14 @@
         "PIHEN",
         "PIHEN",
         "PIHEN",
-        "PIHEN"
+        "PIHEN",
+        "C éjszaka",
+        "C éjszaka",
+        "C éjszaka",
+        "",
+        "PIHEN",
+        "PIHEN",
+        "V CSAK ÉJSZAKA"
       ]
     },
     {
@@ -2155,6 +2288,13 @@
         "T",
         "T",
         "T",
+        "",
+        "",
+        "",
+        "",
+        "T + É",
+        "",
+        "",
         "",
         "",
         "",
@@ -2201,8 +2341,15 @@
         "S AOBL104",
         "S AOBL104 + E ÉJSZAKA",
         "S AOBL104",
+        "MENTESÍTŐ AOJT457",
+        "E AOJT458 + V ÉJSZAKA",
+        "MENTESÍTŐ AOJT457 + E ÉJSZAKA",
         "PIHEN",
-        "E AOJT458 + E ÉJSZAKA"
+        "PIHEN",
+        "S AOBL104",
+        "E AOJT458",
+        "S AOBL104 + U ÉJSZAKA",
+        "MENTESÍTŐ AOJT457 + U ÉJSZAKA"
       ]
     }
   ],
@@ -2387,5 +2534,10 @@
       "Szakál és Fia Autóudvar",
       "12:00"
     ]
-  ]
+  ],
+  "scheduleNotes": {
+    "2026-12-11": "E ÉJSZAKA",
+    "2026-12-13": "MENTESÍTŐ",
+    "2026-12-18": "MENTESÍTŐ"
+  }
 }

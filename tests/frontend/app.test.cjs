@@ -542,3 +542,14 @@ test('fuel route selector stays synchronized with the route page', async () => {
     e.tour.events.change({target:{value:'S'}});
     assert.equal(e['fuel-route'].value, 'S');
 });
+
+test('unassigned coverage is shown as a day note on the schedule card', () => {
+    fixture.scheduleNotes = {'2026-11-19':'E ÉJSZAKA'};
+    try {
+        const {elements:e} = boot(null, false, 'mag-richard');
+        e['schedule-tab'].events.click();
+        const card = e['schedule-cards'].children[3];
+        assert.equal(card.children.at(-1).textContent, 'Helyettesítés: E ÉJSZAKA');
+        assert.equal(card.children.at(-1).className, 'shift-note');
+    } finally { delete fixture.scheduleNotes; }
+});

@@ -21,6 +21,7 @@ class AdminCalendarController extends Controller
         })->orderBy('name')->get(['id', 'name', 'active']);
         return [
             'days' => $days, 'employees' => $people, 'shifts' => $shifts,
+            'scheduleNotes' => \Illuminate\Support\Facades\DB::table('schedule_day_notes')->whereBetween('date', [$days[0], $days[6]])->pluck('note', 'date'),
             'routes' => DeliveryRoute::orderBy('code')->get(['id', 'code', 'name']),
             'vehicles' => Vehicle::orderBy('plate')->get(['id', 'plate']),
         ];

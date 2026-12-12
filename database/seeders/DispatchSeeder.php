@@ -12,6 +12,9 @@ class DispatchSeeder extends Seeder
     {
         $data = json_decode(file_get_contents(database_path('seeders/data/dispatch.json')), true, 512, JSON_THROW_ON_ERROR);
         DB::transaction(function () use ($data) {
+            foreach ($data['scheduleNotes'] ?? [] as $date => $note) {
+                DB::table('schedule_day_notes')->insertOrIgnore(['date' => $date, 'note' => $note, 'created_at' => now(), 'updated_at' => now()]);
+            }
             foreach ($data['people'] as $person) {
                 Employee::firstOrCreate(['slug' => $person['id']], ['name' => $person['name'], 'active' => in_array($person['id'], $data['active'], true)]);
             }

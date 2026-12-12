@@ -28,5 +28,5 @@
 @endsection
 @push('scripts')
 <script>window.adminCalendar = @json($calendar);</script>
-<script defer src="/js/admin-calendar.js?v=3"></script>
+<script defer src="/js/admin-calendar.js?v=4"></script>
 @endpush

@@ -108,6 +108,12 @@ export function initSchedule({ onPersonChanged = () => {} } = {}) {
                     card.append(note);
                 }
             }
+            if (window.dispatchData?.scheduleNotes?.[date]) {
+                const coverage = document.createElement('p');
+                coverage.className = 'shift-note';
+                coverage.textContent = 'Helyettesítés: ' + window.dispatchData.scheduleNotes[date];
+                card.append(coverage);
+            }
             el('schedule-cards').append(card);
         });
     }
