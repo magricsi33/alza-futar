@@ -74,11 +74,19 @@ try {
             const exempt = saved.exempt?.[tour.id];
             state.exempt[tour.id] = Array.isArray(exempt) ? [...new Set(exempt.filter(id => tour.stops.some(s => s[0] === id)))] : [];
         }
+        const exemptCompleted = saved.completed?.[exemptRouteId];
+        if (Array.isArray(exemptCompleted)) state.completed[exemptRouteId] = [...new Set(exemptCompleted)];
     }
 } catch { /* Invalid or unavailable storage: use a clean state. */ }
 if (window.dispatchData?.exempt) {
     for (const tour of tours) state.exempt[tour.id] = state.exemptImported ? (window.dispatchData.exempt[tour.id] || []) : [...new Set([...(state.exempt[tour.id] || []), ...(window.dispatchData.exempt[tour.id] || [])])];
 }
+function setExemptions(exempt) {
+    state.exempt = exempt;
+    const activeBoxes = new Set(selectedTour(exemptRouteId).stops.map(stop => stop[0]));
+    state.completed[exemptRouteId] = (state.completed[exemptRouteId] || []).filter(id => activeBoxes.has(id));
+}
+setExemptions(state.exempt);
 let exemptionVersion = 0;
 let exemptionSyncPromise = null;
 async function exemptionRequest(url, method = 'GET', payload) {
@@ -101,7 +109,7 @@ function syncExemptions() {
         const version = exemptionVersion;
         const data = await request;
         if (version !== exemptionVersion) return;
-        state.exempt = data.exempt; state.exemptImported = true; save(); render();
+        setExemptions(data.exempt); state.exemptImported = true; save(); render();
     } catch { /* Az utolsó ismert mentesítések offline is láthatók. */ }
     })().finally(() => { exemptionSyncPromise = null; });
     return exemptionSyncPromise;
@@ -126,15 +134,14 @@ function render() {
     $('tour').value = tour.id;
     $('fuel-route').value = tour.id;
     $('remaining-only').checked = state.remainingOnly;
-    $('reset').disabled = aggregate || completed.length === 0;
-    $('remaining-only').disabled = aggregate;
+    $('reset').disabled = completed.length === 0;
     $('clear-exempt').disabled = exempt.length === 0;
     const list = $('stops'); list.replaceChildren();
     tour.stops.forEach(([id, address, city, location, deadline], index) => {
         const source = aggregate ? tours.find(route => route.stops.some(stop => stop[0] === id)) : tour;
         const done = completed.includes(id);
-        const waived = exempt.includes(id);
-        if (!aggregate && state.remainingOnly && (done || waived)) return;
+        const waived = !aggregate && exempt.includes(id);
+        if (state.remainingOnly && (done || waived)) return;
         const row = document.createElement('li'); row.className = 'stop' + (done ? ' is-done' : '') + (waived ? ' is-exempt' : ''); row.dataset.stop = id;
         const label = document.createElement('label'); label.className = 'stop-check';
         const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = done;
@@ -167,7 +174,7 @@ function render() {
             const note = document.createElement('span'); note.className = 'stop-note';
             note.textContent = notes[id]; text.append(note);
         }
-        if (waived) {
+        if (waived || aggregate) {
             const badge = document.createElement('span'); badge.className = 'exempt-badge'; badge.textContent = 'Mentesítve';
             text.append(badge);
         }
@@ -188,7 +195,7 @@ const stopInfo = initStopInfo({
     toggleExempt: async (route, id) => {
         if (exemptionSyncPromise) await exemptionSyncPromise;
         const data = await exemptionRequest('/dispatch/exemptions/' + encodeURIComponent(id), 'PUT', { is_exempt: !(state.exempt[route] || []).includes(id) });
-        state.exempt = data.exempt; state.exemptImported = true; save(); render();
+        setExemptions(data.exempt); state.exemptImported = true; save(); render();
     },
 });
 let clearExemptRoute;
@@ -202,7 +209,7 @@ $('clear-exempt-dialog').addEventListener('close', async () => {
     try {
         if (exemptionSyncPromise) await exemptionSyncPromise;
         const data = await exemptionRequest('/dispatch/exemptions/' + encodeURIComponent(clearExemptRoute), 'DELETE');
-        state.exempt = data.exempt; state.exemptImported = true; save(); render();
+        setExemptions(data.exempt); state.exemptImported = true; save(); render();
     } catch (error) { $('save-note').textContent = 'A mentesítések nem törölhetők. ' + error.message; }
 });
 for (const tour of tours) { $('tour').add(new Option(tour.name, tour.id)); $('fuel-route').add(new Option(tour.name, tour.id)); }
@@ -232,7 +239,7 @@ $('navigation-app').addEventListener('change', event => {
 let resetTour;
 $('reset').addEventListener('click', () => {
     resetTour = state.tour;
-    $('reset-description').textContent = 'A ' + tours.find(t => t.id === resetTour).name + ' útvonal összes pipáját töröljük. A többi útvonal haladása megmarad.';
+    $('reset-description').textContent = 'A ' + selectedTour(resetTour).name + ' útvonal összes pipáját töröljük. A többi útvonal haladása megmarad.';
     $('reset-dialog').showModal();
 });
 $('reset-dialog').addEventListener('close', () => {
