@@ -264,7 +264,12 @@ window.addEventListener('online', syncExemptions);
 let notificationCenter;
 initSchedule({ onPersonChanged: () => notificationCenter?.refresh() });
 notificationCenter = initNotifications();
-initMobile({ tours, ramps: rampAssignments, currentRoute: () => state.tour });
+initMobile({
+    tours,
+    ramps: rampAssignments,
+    currentRoute: () => state.tour,
+    openAddress: (route, stop) => stopInfo.open(route, stop),
+});
 loadNotes();
 window.addEventListener('focus', loadNotes);
 window.addEventListener('online', loadNotes);

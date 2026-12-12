@@ -14,35 +14,90 @@ export function routeDrivers(route, date) {
     return schedulePeople.filter(person => parseShift(person.cells[index]).route === route).map(person => person.name);
 }
 
-export function initMobile({ tours, ramps, currentRoute }) {
+export function initMobile({ tours, ramps, currentRoute, openAddress }) {
     const el = id => document.getElementById(id);
     for (const tour of tours) el('route-search').add(new Option(tour.name, tour.id));
     el('route-search').value = tours.some(tour => tour.id === currentRoute()) ? currentRoute() : tours[0]?.id || '';
+    for (const person of schedulePeople) el('person-search').add(new Option(person.name, person.id));
+    el('date-search').value = todayDate();
     const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('hu-HU');
+    function searchCard(title, lines) {
+        const card = document.createElement('article');
+        card.className = 'shift-card';
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        card.append(heading);
+        for (const line of lines) {
+            const detail = document.createElement('p');
+            detail.textContent = line;
+            card.append(detail);
+        }
+        el('search-results').append(card);
+    }
+
+    function personResult(person, day) {
+        const shift = parseShift(person.cells[day]);
+        const lines = [];
+        if (shift.status === 'work') {
+            const tour = tours.find(tour => tour.id === shift.route);
+            lines.push(shift.task || tour?.name || shift.route, 'Rendszám: ' + shift.plate);
+            if (shift.note) lines.push(shift.note);
+        } else {
+            lines.push(shift.status === 'rest' ? 'Pihenőnap' : 'Nincs megadott beosztás');
+        }
+        searchCard(person.name, lines);
+    }
+
     function search() {
-        const addressMode = el('search-mode').value === 'address';
-        el('route-search-fields').hidden = addressMode;
-        el('address-search-fields').hidden = !addressMode;
+        const mode = el('search-mode').value || 'route';
+        el('route-search-fields').hidden = mode !== 'route';
+        el('address-search-fields').hidden = mode !== 'address';
+        el('person-search-fields').hidden = mode !== 'person';
+        el('date-search-fields').hidden = mode === 'address';
         el('search-results').replaceChildren();
-        if (addressMode) {
+        if (mode === 'address') {
             el('search-date').textContent = '';
             const query = normalize(el('address-search').value.trim());
-            if (!query) { el('search-results').textContent = 'Írj be egy címet, várost vagy boxazonosítót.'; return; }
+            if (query.length < 3) {
+                el('search-results').textContent = 'Írj be legalább 3 karaktert a kereséshez.';
+                return;
+            }
             const words = query.split(/\s+/);
             let count = 0;
             for (const tour of tours) for (const stop of tour.stops) {
                 if (!words.every(word => normalize(stop.slice(0, 4).join(' ')).includes(word))) continue;
-                const card = document.createElement('article'); card.className = 'shift-card';
-                const title = document.createElement('h2'); title.textContent = stop[1];
-                const address = document.createElement('p'); address.textContent = stop[2];
-                const details = document.createElement('p'); details.textContent = tour.name + ' · ' + stop[0] + ' · ' + stop[3];
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'shift-card address-suggestion';
+                card.setAttribute('aria-haspopup', 'dialog');
+                const title = document.createElement('strong'); title.textContent = stop[1];
+                const address = document.createElement('span'); address.textContent = stop[2];
+                const details = document.createElement('span'); details.textContent = tour.name + ' · ' + stop[0] + ' · ' + stop[3];
+                card.addEventListener('click', () => openAddress(tour.id, stop));
                 card.append(title, address, details); el('search-results').append(card); count++;
             }
             if (!count) el('search-results').textContent = 'Nincs találat erre a címre.';
             return;
         }
-        const today = todayDate();
-        el('search-date').textContent = 'Mai beosztás · ' + displayDate(today);
+        const date = el('date-search').value;
+        el('search-date').textContent = date ? 'Beosztás · ' + displayDate(date) : '';
+        if (!date) { el('search-results').textContent = 'Válassz napot.'; return; }
+        if (mode === 'person' || mode === 'date') {
+            const day = scheduleDays.indexOf(date);
+            if (day < 0) { el('search-results').textContent = 'Erre a napra nincs kiadott beosztás.'; return; }
+            if (mode === 'person') {
+                const person = schedulePeople.find(person => person.id === el('person-search').value);
+                if (person) personResult(person, day);
+                else el('search-results').textContent = 'Válassz személyt.';
+            } else {
+                for (const person of schedulePeople) {
+                    if (person.cells[day]) personResult(person, day);
+                }
+                const note = window.dispatchData?.scheduleNotes?.[date];
+                if (note) searchCard('Helyettesítés', [note]);
+            }
+            return;
+        }
         const query = el('route-search').value.trim().toLocaleUpperCase('hu-HU');
         const matches = tours.filter(tour => tour.id === query);
         el('search-results').replaceChildren();
@@ -50,8 +105,8 @@ export function initMobile({ tours, ramps, currentRoute }) {
             const card = document.createElement('article'); card.className = 'shift-card';
             const title = document.createElement('h2'); title.textContent = tour.name;
             const people = document.createElement('p');
-            const drivers = routeDrivers(tour.id, today);
-            people.textContent = drivers === null ? 'Erre a napra nincs kiadott beosztás.' : drivers.length ? drivers.join(', ') : 'Ma nincs megadott sofőr ehhez az útvonalhoz.';
+            const drivers = routeDrivers(tour.id, date);
+            people.textContent = drivers === null ? 'Erre a napra nincs kiadott beosztás.' : drivers.length ? drivers.join(', ') : 'Erre a napra nincs megadott sofőr ehhez az útvonalhoz.';
             const ramp = document.createElement('p');
             const assignment = ramps[tour.id];
             ramp.textContent = !assignment ? 'Nincs rámpaadat' : (assignment.ramp === null ? 'Raktárban pakol' : assignment.ramp + '. rámpa') + ' · Indulás: ' + assignment.departure;
@@ -60,6 +115,8 @@ export function initMobile({ tours, ramps, currentRoute }) {
         if (!matches.length) el('search-results').textContent = 'Nincs ilyen útvonal.';
     }
     el('route-search').addEventListener('change', search);
+    el('date-search').addEventListener('change', search);
+    el('person-search').addEventListener('change', search);
     el('search-mode').addEventListener('change', search);
     el('address-search').addEventListener('input', search);
     el('search-tab').addEventListener('click', search);

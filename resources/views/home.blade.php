@@ -96,10 +96,18 @@
     <section id="search-view" hidden>
         <h1 class="page-title">Keresés</h1>
         <label for="search-mode">Keresés típusa</label>
-        <select id="search-mode"><option value="route">Útvonal</option><option value="address">Cím</option></select>
+        <select id="search-mode"><option value="route">Útvonal</option><option value="address">Cím</option><option value="person">Személy</option><option value="date">Dátum</option></select>
         <div id="route-search-fields">
         <label for="route-search">Útvonal</label>
         <select id="route-search" aria-label="Keresett útvonal"></select>
+        </div>
+        <div id="person-search-fields" hidden>
+            <label for="person-search">Személy</label>
+            <select id="person-search"><option value="">Válassz személyt</option></select>
+        </div>
+        <div id="date-search-fields">
+            <label for="date-search">Beosztás napja</label>
+            <input id="date-search" type="date">
         </div>
         <div id="address-search-fields" hidden><label for="address-search">Cím, város, helyszín vagy boxazonosító</label><input id="address-search" type="search" placeholder="Pl. Király utca vagy AB9087" autocomplete="off"></div>
         <p id="search-date">

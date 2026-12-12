@@ -345,11 +345,28 @@ test('bottom tabs and header person selection preserve the active view', () => {
 });
 
 test('route search uses the requested day and distinguishes missing schedules', () => {
-    const {context} = boot(null);
+    const {context, elements:e} = boot(null);
     assert.deepEqual(Array.from(context.routeDrivers('S', '2026-11-17')), ['Hegyes László']);
     assert.deepEqual(Array.from(context.routeDrivers('S', '2026-11-18')), ['Mag Richárd']);
     assert.deepEqual(Array.from(context.routeDrivers('D', '2026-11-19')), ['Szikszai Bettina']);
     assert.equal(context.routeDrivers('S', '2026-12-01'), null);
+    e['route-search'].value = 'S';
+    e['date-search'].value = '2026-11-17';
+    e['date-search'].events.change();
+    assert.equal(e['search-results'].children[0].children[1].textContent, 'Hegyes László');
+    e['search-mode'].value = 'person';
+    e['person-search'].value = 'mag-richard';
+    e['search-mode'].events.change();
+    assert.equal(e['search-results'].children[0].children[1].textContent, 'Pihenőnap');
+    e['date-search'].value = '2026-11-18';
+    e['date-search'].events.change();
+    assert.equal(e['search-results'].children[0].children[1].textContent, 'Budapest S');
+    e['search-mode'].value = 'date';
+    e['search-mode'].events.change();
+    assert.ok(e['search-results'].children.length > 1);
+    e['date-search'].value = '2026-12-01';
+    e['date-search'].events.change();
+    assert.match(e['search-results'].textContent, /nincs kiadott beosztás/);
 });
 
 test('fuel dates are shared by the API, route-specific and reject future dates', async () => {
@@ -439,17 +456,24 @@ test('navigation switches between Waze and Google Maps and saves the preference'
     assert.equal(new URL(e.stops.children[0].children[2].href).hostname, 'waze.com');
 });
 
-test('address search supports accents, box identifiers and switching back to routes', () => {
+test('address search suggests clickable stops from three characters', async () => {
     const {elements:e} = boot(null);
     e['search-mode'].value = 'address';
-    e['address-search'].value = 'kiraly';
+    e['address-search'].value = 'ki';
     e['search-mode'].events.change();
     assert.equal(e['route-search-fields'].hidden, true);
+    assert.equal(e['date-search-fields'].hidden, true);
+    assert.equal(e['search-results'].children.length, 0);
+    e['address-search'].value = 'kir';
+    e['address-search'].events.input();
     assert.ok(e['search-results'].children.length > 0);
     e['address-search'].value = 'AB9087';
     e['address-search'].events.input();
     assert.equal(e['search-results'].children.length, 1);
     assert.match(e['search-results'].children[0].children[2].textContent, /Budapest S/);
+    await e['search-results'].children[0].events.click();
+    assert.equal(e['info-dialog'].open, true);
+    assert.equal(e['info-meta'].textContent, 'AB9087 · Central Passage');
     e['address-search'].value = 'nonexistent-address';
     e['address-search'].events.input();
     assert.match(e['search-results'].textContent, /Nincs találat/);
